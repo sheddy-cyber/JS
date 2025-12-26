@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Practice</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+      #colorBox {
+        width: 200px;
+        height: 80px;
+        background: lightgray;
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #000;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="mainText">Hello, this is the original text.</h1>
+
+    <button id="changeTextBtn">Change Text</button>
+
+    <br /><br />
+
+    <button id="addElementBtn">Add New Element</button>
+    <div id="container"></div>
+
+    <br />
+
+    <div id="colorBox">Color Box</div>
+    <button id="changeColorBtn">Change Background Color</button>
+
+    <br /><br />
+
+    <form id="userForm">
+      <label>Enter your name:</label>
+      <input type="text" id="nameInput" />
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="displayName"></p>
+
+    <script>
+      // 1. Change page text when button is clicked
+      document
+        .getElementById("changeTextBtn")
+        .addEventListener("click", function () {
+          document.getElementById("mainText").textContent =
+            "The text has been changed!";
+        });
+
+      // 2. Add a new element using createElement and appendChild
+      document
+        .getElementById("addElementBtn")
+        .addEventListener("click", function () {
+          const newPara = document.createElement("p");
+          newPara.textContent = "A new paragraph was added to the DOM!";
+          document.getElementById("container").appendChild(newPara);
+        });
+
+      // 3. Change background color of a selected element
+      document
+        .getElementById("changeColorBtn")
+        .addEventListener("click", function () {
+          document.getElementById("colorBox").style.backgroundColor =
+            "#" + Math.floor(Math.random() * 16777215).toString(16);
+        });
+
+      // 4. Event listener for key press
+      document.addEventListener("keydown", function (event) {
+        console.log("Key pressed:", event.key);
+      });
+
+      // 5. Fetch user input from a form
+      document
+        .getElementById("userForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          const name = document.getElementById("nameInput").value;
+          document.getElementById("displayName").textContent =
+            "Hello, " + name + "!";
+        });
+    </script>
+  </body>
+</html>

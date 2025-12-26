@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Counter App</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #111;
+        color: white;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .container {
+        background: #222;
+        padding: 30px;
+        border-radius: 15px;
+        width: 300px;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+      }
+
+      #count {
+        font-size: 60px;
+        margin: 20px 0;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      #increment {
+        background: green;
+        color: white;
+      }
+
+      #decrement {
+        background: red;
+        color: white;
+      }
+
+      #reset {
+        background: gray;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Counter App</h1>
+
+      <div id="count">0</div>
+
+      <button id="increment">Increment</button>
+      <button id="decrement">Decrement</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <script>
+      let count = 0;
+
+      const countDisplay = document.getElementById("count");
+      const incBtn = document.getElementById("increment");
+      const decBtn = document.getElementById("decrement");
+      const resetBtn = document.getElementById("reset");
+
+      incBtn.addEventListener("click", function () {
+        count++;
+        countDisplay.textContent = count;
+      });
+
+      decBtn.addEventListener("click", function () {
+        count--;
+        countDisplay.textContent = count;
+      });
+
+      resetBtn.addEventListener("click", function () {
+        count = 0;
+        countDisplay.textContent = count;
+      });
+    </script>
+  </body>
+</html>

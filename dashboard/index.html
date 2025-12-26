@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-API Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-left">
+          <h1>Multi-API Dashboard</h1>
+          <p>
+            SharedWorker-powered with caching, rate limiting & cross-tab sync
+          </p>
+        </div>
+        <div class="header-right">
+          <div id="status" class="status-badge disconnected">
+            <span>●</span>
+            <span>Disconnected</span>
+          </div>
+          <button id="clear-cache" class="btn btn-primary">Clear Cache</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total Requests</div>
+            <div class="stat-value" id="stat-requests">0</div>
+          </div>
+          <div class="emoji">📊</div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Cached Responses</div>
+            <div class="stat-value" id="stat-cached">0</div>
+          </div>
+          <div class="emoji">💾</div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Errors</div>
+            <div class="stat-value" id="stat-errors">0</div>
+          </div>
+          <div class="emoji">⚠️</div>
+        </div>
+      </div>
+
+      <div class="api-grid">
+        <div class="api-card" data-api="users" style="border-color: #667eea">
+          <div class="api-header">
+            <div class="api-title">
+              <div class="api-icon users">👥</div>
+              <div class="api-info">
+                <h3>Users API</h3>
+                <p>https://jsonplaceholder.typicode.com/users</p>
+              </div>
+            </div>
+            <button class="refresh-btn">🔄</button>
+          </div>
+          <div class="api-body"></div>
+        </div>
+
+        <div class="api-card" data-api="posts" style="border-color: #48bb78">
+          <div class="api-header">
+            <div class="api-title">
+              <div class="api-icon posts">📝</div>
+              <div class="api-info">
+                <h3>Posts API</h3>
+                <p>https://jsonplaceholder.typicode.com/posts</p>
+              </div>
+            </div>
+            <button class="refresh-btn">🔄</button>
+          </div>
+          <div class="api-body"></div>
+        </div>
+
+        <div class="api-card" data-api="comments" style="border-color: #ed8936">
+          <div class="api-header">
+            <div class="api-title">
+              <div class="api-icon comments">💬</div>
+              <div class="api-info">
+                <h3>Comments API</h3>
+                <p>https://jsonplaceholder.typicode.com/comments</p>
+              </div>
+            </div>
+            <button class="refresh-btn">🔄</button>
+          </div>
+          <div class="api-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
