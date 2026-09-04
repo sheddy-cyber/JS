@@ -242,28 +242,28 @@ console.log(getAllEnumerableProperties(object));
 // s.greet();
 
 // Inheritance using Prototypes
-// function Person(name) {
-//   this.name = name;
-// }
+function Person(name) {
+  this.name = name;
+}
 
-// Person.prototype.greet = function () {
-//   console.log(`Hello, I'm ${this.name}`);
-// };
+Person.prototype.greet = function () {
+  console.log(`Hello, I'm ${this.name}`);
+};
 
-// function Student(name, level) {
-//   Person.call(this, name); // same as super
-//   this.level = level;
-// }
+function Student(name, level) {
+  Person.call(this, name);
+  this.level = level;
+}
 
-// Student.prototype = Object.create(Person.prototype);
-// Student.prototype.constructor = Student;
+Student.prototype = Object.create(Person.prototype);
+Student.prototype.constructor = Student;
 
-// Student.prototype.greet = function () {
-//   console.log(`Hi, I'm ${this.name} and I'm a ${this.level} student.`);
-// };
+Student.prototype.greet = function () {
+  console.log(`Hi, I'm ${this.name} and I'm a ${this.level} student.`);
+};
 
-// const s = new Student("John", "200 level");
-// s.greet();
+const s = new Student("John", "200 level");
+s.greet();
 
 // Inheritance using Object.create
 // const Person = {
@@ -336,7 +336,7 @@ Promise.race([
   .catch((err) => console.error(err));
 
 //generator function
-  function* idGenerator() {
+function* idGenerator() {
   let id = 1;
   while (true) {
     yield id++;
